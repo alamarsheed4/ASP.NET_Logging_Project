@@ -7,6 +7,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
+//Register Azure to see Logs
+
+builder.Logging.AddAzureWebAppDiagnostics();
+
 // register swagger related apis 
 
 //Register the swagger services
