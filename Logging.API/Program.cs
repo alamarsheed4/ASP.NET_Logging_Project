@@ -6,6 +6,14 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
+
+// register swagger related apis 
+
+//Register the swagger services
+
+builder.Services.AddEndpointsApiExplorer();
+
+builder.Services.AddSwaggerGen();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
@@ -19,6 +27,12 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+//Documentation of Apis
+app.UseSwagger();
+
+//enable UI
+app.UseSwaggerUI();
 
 app.UseHttpsRedirection();
 
