@@ -40,4 +40,8 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+app.Logger.LogInformation("Application Started");
+app.Logger.LogWarning("Please Check your name!! invalid input");
+app.Logger.LogError("You have Entered Invalid Inputs please check once again!!");
+
 app.Run();
